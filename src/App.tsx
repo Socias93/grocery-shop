@@ -1,6 +1,7 @@
 import { useState } from "react";
 import "./App.css";
-import { getGroceries } from "./services/fakeGroceryService";
+import { deleteGrocery, getGroceries } from "./services/fakeGroceryService";
+import Favorite from "./components/Favorite";
 
 function App() {
   const [items, setItems] = useState(getGroceries());
@@ -8,6 +9,7 @@ function App() {
   function handleDelete(id: string) {
     const newItems = items.filter((item) => item._id !== id);
     setItems(newItems);
+    deleteGrocery(id);
     console.log(newItems);
   }
 
@@ -30,6 +32,7 @@ function App() {
               <td> {item.category.name} </td>
               <td> {item.price} kr </td>
               <td> {item.numberInStock} st </td>
+              <Favorite />
               <td>
                 <button
                   onClick={() => handleDelete(item._id)}
