@@ -1,8 +1,13 @@
 import { useState } from "react";
 import { getCategories } from "../services/fakeCategoryService";
 
+const DEFAULT_CATEGORY = { _id: "", name: "All Categories" };
+
 function Listgroup() {
-  const [categories, setCategories] = useState(getCategories());
+  const [categories, setCategories] = useState([
+    DEFAULT_CATEGORY,
+    ...getCategories(),
+  ]);
   return (
     <>
       <div className="list-group">
