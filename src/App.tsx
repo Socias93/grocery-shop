@@ -9,15 +9,18 @@ function App() {
         <thead>
           <tr>
             <th scope="col">Name</th>
-            <th scope="col">First</th>
-            <th scope="col">Last</th>
-            <th scope="col">Handle</th>
+            <th scope="col">Category</th>
+            <th scope="col">Price</th>
+            <th scope="col">Stock</th>
           </tr>
         </thead>
         <tbody>
           {items.map((item) => (
             <tr key={item._id}>
               <td>{item.name} </td>
+              <td> {item.category.name} </td>
+              <td> {item.price} kr </td>
+              <td> {item.numberInStock} st </td>
             </tr>
           ))}
         </tbody>
