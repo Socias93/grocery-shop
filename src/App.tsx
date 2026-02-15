@@ -3,6 +3,7 @@ import "./App.css";
 import { deleteGrocery, getGroceries } from "./services/fakeGroceryService";
 import Favorite from "./components/Favorite";
 import Navbar from "./components/Navbar";
+import Listgroup from "./components/Listgroup";
 
 function App() {
   const [items, setItems] = useState(getGroceries());
@@ -28,6 +29,7 @@ function App() {
     <>
       <Navbar />
       <div className="container">
+        <Listgroup />
         <table className="table">
           <thead>
             <tr>
