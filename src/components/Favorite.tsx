@@ -1,16 +1,17 @@
-import { useState } from "react";
+interface Props {
+  isFavored: boolean;
+  setFavored(): void;
+}
 
-function Favorite() {
-  const [isFavored, setFavored] = useState(false);
-
-  let classes = "fa-heart fa-";
+function Favorite({ isFavored, setFavored }: Props) {
+  let classes = "clickable fa-heart fa-";
 
   classes += isFavored ? "solid" : "regular";
 
   return (
     <>
       <td>
-        <i onClick={() => setFavored(!isFavored)} className={classes}></i>
+        <i onClick={setFavored} className={classes}></i>
       </td>
     </>
   );

@@ -6,6 +6,7 @@ interface Grocery {
   category: Category;
   numberInStock: number;
   price: number;
+  isFavored?: boolean;
 }
 
 interface GroceryFormData {

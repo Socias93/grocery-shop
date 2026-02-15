@@ -13,6 +13,16 @@ function App() {
     console.log(newItems);
   }
 
+  function handleFavor(id: string) {
+    const newItem = items.map((item) => {
+      if (item._id === id) {
+        item.isFavored = !item.isFavored;
+      }
+      return item;
+    });
+    setItems(newItem);
+  }
+
   return (
     <>
       <table className="table">
@@ -33,7 +43,10 @@ function App() {
               <td> {item.category.name} </td>
               <td> {item.price} kr </td>
               <td> {item.numberInStock} st </td>
-              <Favorite />
+              <Favorite
+                isFavored={Boolean(item.isFavored)}
+                setFavored={() => handleFavor(item._id)}
+              />
               <td>
                 <button
                   onClick={() => handleDelete(item._id)}
