@@ -1,8 +1,16 @@
+import { useState } from "react";
+
 function Favorite() {
+  const [isFavored, setFavored] = useState(false);
+
+  let classes = "fa-heart fa-";
+
+  classes += isFavored ? "solid" : "regular";
+
   return (
     <>
       <td>
-        <h5>1</h5>
+        <i className={classes}> </i>
       </td>
     </>
   );

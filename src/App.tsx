@@ -23,6 +23,7 @@ function App() {
             <th scope="col">Price</th>
             <th scope="col">Stock</th>
             <th></th>
+            <th></th>
           </tr>
         </thead>
         <tbody>
