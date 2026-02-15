@@ -10,7 +10,7 @@ function Favorite() {
   return (
     <>
       <td>
-        <i className={classes}> </i>
+        <i onClick={() => setFavored(!isFavored)} className={classes}></i>
       </td>
     </>
   );
