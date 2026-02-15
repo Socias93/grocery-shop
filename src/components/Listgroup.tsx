@@ -5,14 +5,16 @@ const DEFAULT_CATEGORY = { _id: "", name: "All Categories" };
 
 function Listgroup() {
   const categories = [DEFAULT_CATEGORY, ...getCategories()];
+  const [selectedCategory, setSelectedCategory] = useState(DEFAULT_CATEGORY);
 
   return (
     <>
       <div className="list-group">
         {categories.map((category) => (
           <a
+            onClick={() => setSelectedCategory(category)}
             key={category._id}
-            className="list-group-item list-group-item-action">
+            className={`clickable list-group-item ${selectedCategory._id === category._id ? "bg-dark text-white" : ""} `}>
             {category.name}
           </a>
         ))}
