@@ -28,41 +28,45 @@ function App() {
   return (
     <>
       <Navbar />
-      <div className="container">
-        <Listgroup />
-        <table className="table">
-          <thead>
-            <tr>
-              <th scope="col">Name</th>
-              <th scope="col">Category</th>
-              <th scope="col">Price</th>
-              <th scope="col">Stock</th>
-              <th></th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody>
-            {items.map((item) => (
-              <tr key={item._id}>
-                <td>{item.name} </td>
-                <td> {item.category.name} </td>
-                <td> {item.price} kr </td>
-                <td> {item.numberInStock} st </td>
-                <Favorite
-                  isFavored={Boolean(item.isFavored)}
-                  setFavored={() => handleFavor(item._id)}
-                />
-                <td>
-                  <button
-                    onClick={() => handleDelete(item._id)}
-                    className="btn btn-outline-dark">
-                    Delete
-                  </button>
-                </td>
+      <div className="row">
+        <div className="col-3">
+          <Listgroup />
+        </div>
+        <div className="col">
+          <table className="table">
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Category</th>
+                <th scope="col">Price</th>
+                <th scope="col">Stock</th>
+                <th></th>
+                <th></th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {items.map((item) => (
+                <tr key={item._id}>
+                  <td>{item.name} </td>
+                  <td> {item.category.name} </td>
+                  <td> {item.price} kr </td>
+                  <td> {item.numberInStock} st </td>
+                  <Favorite
+                    isFavored={Boolean(item.isFavored)}
+                    setFavored={() => handleFavor(item._id)}
+                  />
+                  <td>
+                    <button
+                      onClick={() => handleDelete(item._id)}
+                      className="btn btn-outline-dark">
+                      Delete
+                    </button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </>
   );
