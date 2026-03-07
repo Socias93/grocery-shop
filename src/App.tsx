@@ -6,7 +6,7 @@ import Navbar from "./components/Navbar";
 import Listgroup from "./components/Listgroup";
 import Pagination from "./components/Pagination";
 import { paginate } from "./components/utils";
-import { getCategories } from "./services/fakeCategoryService";
+import { Category, getCategories } from "./services/fakeCategoryService";
 
 const DEFAULT_CATEGORY = { _id: "", name: "All Categories" };
 const PAGE_SIZE = 4;
@@ -33,6 +33,11 @@ function App() {
     setItems(newItem);
   }
 
+  function handleCategorySelct(category: Category) {
+    setSelectedCategory(category);
+    setSelectedPage(1);
+  }
+
   const filtredItems = selectedCategory._id
     ? items.filter((item) => item.category._id === selectedCategory._id)
     : items;
@@ -47,7 +52,7 @@ function App() {
           <Listgroup
             items={[DEFAULT_CATEGORY, ...getCategories()]}
             selectedCategory={selectedCategory}
-            setSelectedCategory={setSelectedCategory}
+            setSelectedCategory={handleCategorySelct}
           />
         </div>
         <div className="col">
