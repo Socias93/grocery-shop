@@ -1,21 +1,21 @@
-import { useState } from "react";
-import { getCategories } from "../services/fakeCategoryService";
+import { Category } from "../services/fakeCategoryService";
 
-const DEFAULT_CATEGORY = { _id: "", name: "All Categories" };
+interface Props {
+  items: Category[];
+  selectedCategory: Category;
+  setSelectedCategory(selectedCategory: Category): void;
+}
 
-function Listgroup() {
-  const categories = [DEFAULT_CATEGORY, ...getCategories()];
-  const [selectedCategory, setSelectedCategory] = useState(DEFAULT_CATEGORY);
-
+function Listgroup({ selectedCategory, setSelectedCategory, items }: Props) {
   return (
     <>
       <div className="list-group">
-        {categories.map((category) => (
+        {items.map((item) => (
           <a
-            onClick={() => setSelectedCategory(category)}
-            key={category._id}
-            className={`clickable list-group-item ${selectedCategory._id === category._id ? "bg-dark text-white" : ""} `}>
-            {category.name}
+            onClick={() => setSelectedCategory(item)}
+            key={item._id}
+            className={`clickable list-group-item ${selectedCategory._id === item._id ? "bg-dark text-white" : ""} `}>
+            {item.name}
           </a>
         ))}
       </div>

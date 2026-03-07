@@ -1,17 +1,20 @@
-import { useState } from "react";
 import "./App.css";
+import { useState } from "react";
 import { deleteGrocery, getGroceries } from "./services/fakeGroceryService";
 import Favorite from "./components/Favorite";
 import Navbar from "./components/Navbar";
 import Listgroup from "./components/Listgroup";
 import Pagination from "./components/Pagination";
 import { paginate } from "./components/utils";
+import { getCategories } from "./services/fakeCategoryService";
 
+const DEFAULT_CATEGORY = { _id: "", name: "All Categories" };
 const PAGE_SIZE = 4;
 
 function App() {
   const [items, setItems] = useState(getGroceries());
   const [selectedPage, setSelectedPage] = useState(1);
+  const [selectedCategory, setSelectedCategory] = useState(DEFAULT_CATEGORY);
 
   function handleDelete(id: string) {
     const newItems = items.filter((item) => item._id !== id);
@@ -37,7 +40,11 @@ function App() {
       <Navbar />
       <div className="row">
         <div className="col-3">
-          <Listgroup />
+          <Listgroup
+            items={[DEFAULT_CATEGORY, ...getCategories()]}
+            selectedCategory={selectedCategory}
+            setSelectedCategory={setSelectedCategory}
+          />
         </div>
         <div className="col">
           <table className="table">
