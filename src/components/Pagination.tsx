@@ -41,12 +41,16 @@ function Pagination({
               </a>
             </li>
           ))}
-
-          <li className="page-item">
-            <a className="clickable page-link" style={{ color: "black" }}>
-              Next
-            </a>
-          </li>
+          {selectedPage < pageSize - 1 ? (
+            <li className="page-item">
+              <a
+                onClick={() => setSelectedPage(selectedPage + 1)}
+                className="clickable page-link"
+                style={{ color: "black" }}>
+                Next
+              </a>
+            </li>
+          ) : null}
         </ul>
       </nav>
     </>
