@@ -1,13 +1,18 @@
-import { useState } from "react";
 import { range } from "./utils";
 
 interface Props {
   pageSize: number;
   totalCount: number;
+  selectedPage: number;
+  setSelectedPage(page: number): void;
 }
 
-function Pagination({ pageSize, totalCount }: Props) {
-  const [selectedPage, setSelectedPage] = useState(1);
+function Pagination({
+  pageSize,
+  totalCount,
+  selectedPage,
+  setSelectedPage,
+}: Props) {
   const pageCount = Math.ceil(totalCount / pageSize);
 
   let pages = range(1, pageCount);

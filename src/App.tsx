@@ -10,6 +10,7 @@ const PAGE_SIZE = 4;
 
 function App() {
   const [items, setItems] = useState(getGroceries());
+  const [selectedPage, setSelectedPage] = useState(1);
 
   function handleDelete(id: string) {
     const newItems = items.filter((item) => item._id !== id);
@@ -69,7 +70,12 @@ function App() {
               ))}
             </tbody>
           </table>
-          <Pagination pageSize={PAGE_SIZE} totalCount={items.length} />
+          <Pagination
+            pageSize={PAGE_SIZE}
+            totalCount={items.length}
+            selectedPage={selectedPage}
+            setSelectedPage={setSelectedPage}
+          />
         </div>
       </div>
     </>
