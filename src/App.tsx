@@ -6,6 +6,8 @@ import Navbar from "./components/Navbar";
 import Listgroup from "./components/Listgroup";
 import Pagination from "./components/Pagination";
 
+const PAGE_SIZE = 4;
+
 function App() {
   const [items, setItems] = useState(getGroceries());
 
@@ -67,7 +69,7 @@ function App() {
               ))}
             </tbody>
           </table>
-          <Pagination />
+          <Pagination pageSize={PAGE_SIZE} totalCount={items.length} />
         </div>
       </div>
     </>
