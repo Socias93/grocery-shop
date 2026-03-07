@@ -67,6 +67,7 @@ function App() {
               ))}
             </tbody>
           </table>
+          <Pagination />
         </div>
       </div>
     </>
