@@ -21,11 +21,16 @@ function Pagination({
     <>
       <nav aria-label="Page navigation example">
         <ul className="pagination">
-          <li className="page-item">
-            <a className="clickable page-link" style={{ color: "black" }}>
-              Previous
-            </a>
-          </li>
+          {selectedPage > 1 ? (
+            <li className="page-item">
+              <a
+                onClick={() => setSelectedPage(selectedPage - 1)}
+                className="clickable page-link"
+                style={{ color: "black" }}>
+                Previous
+              </a>
+            </li>
+          ) : null}
           {pages.map((page) => (
             <li key={page} className="page-item">
               <a
