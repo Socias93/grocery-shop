@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { range } from "./utils";
 
 interface Props {
@@ -6,6 +7,7 @@ interface Props {
 }
 
 function Pagination({ pageSize, totalCount }: Props) {
+  const [selectedPage, setSelectedPage] = useState(1);
   const pageCount = Math.ceil(totalCount / pageSize);
 
   let pages = range(1, pageCount);
@@ -21,7 +23,10 @@ function Pagination({ pageSize, totalCount }: Props) {
           </li>
           {pages.map((page) => (
             <li key={page} className="page-item">
-              <a className="clickable page-link" style={{ color: "black" }}>
+              <a
+                onClick={() => setSelectedPage(page)}
+                className={`clickable page-link ${page === selectedPage ? "bg-dark text-white" : ""}`}
+                style={{ color: "black" }}>
                 {page}
               </a>
             </li>
