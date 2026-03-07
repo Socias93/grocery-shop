@@ -4,6 +4,7 @@ import { deleteGrocery, getGroceries } from "./services/fakeGroceryService";
 import Favorite from "./components/Favorite";
 import Navbar from "./components/Navbar";
 import Listgroup from "./components/Listgroup";
+import Pagination from "./components/Pagination";
 
 function App() {
   const [items, setItems] = useState(getGroceries());
