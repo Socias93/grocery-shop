@@ -33,7 +33,11 @@ function App() {
     setItems(newItem);
   }
 
-  const paginatedItems = paginate(items, PAGE_SIZE, selectedPage);
+  const filtredItems = selectedCategory._id
+    ? items.filter((item) => item.category._id === selectedCategory._id)
+    : items;
+
+  const paginatedItems = paginate(filtredItems, PAGE_SIZE, selectedPage);
 
   return (
     <>
@@ -82,7 +86,7 @@ function App() {
           </table>
           <Pagination
             pageSize={PAGE_SIZE}
-            totalCount={items.length}
+            totalCount={filtredItems.length}
             selectedPage={selectedPage}
             setSelectedPage={setSelectedPage}
           />
