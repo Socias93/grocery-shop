@@ -5,6 +5,7 @@ import Favorite from "./components/Favorite";
 import Navbar from "./components/Navbar";
 import Listgroup from "./components/Listgroup";
 import Pagination from "./components/Pagination";
+import { paginate } from "./components/utils";
 
 const PAGE_SIZE = 4;
 
@@ -29,6 +30,8 @@ function App() {
     setItems(newItem);
   }
 
+  const paginatedItems = paginate(items, PAGE_SIZE, selectedPage);
+
   return (
     <>
       <Navbar />
@@ -49,7 +52,7 @@ function App() {
               </tr>
             </thead>
             <tbody>
-              {items.map((item) => (
+              {paginatedItems.map((item) => (
                 <tr key={item._id}>
                   <td>{item.name} </td>
                   <td> {item.category.name} </td>
