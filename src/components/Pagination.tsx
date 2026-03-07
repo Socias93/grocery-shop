@@ -15,20 +15,20 @@ function Pagination({ pageSize, totalCount }: Props) {
       <nav aria-label="Page navigation example">
         <ul className="pagination">
           <li className="page-item">
-            <a className="page-link" style={{ color: "black" }}>
+            <a className="clickable page-link" style={{ color: "black" }}>
               Previous
             </a>
           </li>
           {pages.map((page) => (
             <li key={page} className="page-item">
-              <a className="page-link" style={{ color: "black" }}>
+              <a className="clickable page-link" style={{ color: "black" }}>
                 {page}
               </a>
             </li>
           ))}
 
           <li className="page-item">
-            <a className="page-link" style={{ color: "black" }}>
+            <a className="clickable page-link" style={{ color: "black" }}>
               Next
             </a>
           </li>
