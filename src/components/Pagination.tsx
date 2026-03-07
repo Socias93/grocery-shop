@@ -17,6 +17,8 @@ function Pagination({
 
   let pages = range(1, pageCount);
 
+  if (pageCount === 1) return null;
+
   return (
     <>
       <nav aria-label="Page navigation example">
@@ -41,7 +43,8 @@ function Pagination({
               </a>
             </li>
           ))}
-          {selectedPage < pageSize - 1 ? (
+
+          {selectedPage < pageCount ? (
             <li className="page-item">
               <a
                 onClick={() => setSelectedPage(selectedPage + 1)}
